@@ -831,15 +831,30 @@ for (res in results) {
         next
     }
 
+    # Plot only the cells this case annotated. A case restricted by `subset`
+    # leaves every cell outside it as NA, and plotting that against the whole
+    # object drowns the annotated cells: scplotter still allocates a point for
+    # each NA cell and draws it grey, so a tissue-restricted case renders as a
+    # mostly-grey embedding with the real signal as speckle. Subsetting first
+    # makes the panel show only cells that carry a label (and a score).
+    plot_obj <- sobj
+    if (!is.null(res$subset_cells) && length(res$subset_cells) > 0) {
+        plot_obj <- subset(sobj, cells = res$subset_cells)
+        log$info(paste0(
+            "Plotting the report of case '", res$name, "' on its ",
+            ncol(plot_obj), " annotated cells (of ", ncol(sobj), " in the object)"
+        ))
+    }
+
     reduction <- report$reduction
     if (is.null(reduction) || reduction %in% c("dim", "auto")) {
         reduction <- tryCatch(
-            SeuratObject::DefaultDimReduc(sobj),
+            SeuratObject::DefaultDimReduc(plot_obj),
             error = function(e) NULL
         )
     }
     has_reduction <- !is.null(reduction) &&
-        isTRUE(reduction %in% Reductions(sobj))
+        isTRUE(reduction %in% Reductions(plot_obj))
     if (!has_reduction) {
         log$warn(paste0(
             "Skipping the plots of case '", res$name,
@@ -852,7 +867,7 @@ for (res in results) {
             outdir, paste0(slugify(res$name), ".annot.umap")
         )
         p_annotation <- scplotter::CellDimPlot(
-            sobj,
+            plot_obj,
             group_by = anno_col,
             reduction = reduction,
             title = paste0(res$name, ": annotation")
@@ -861,7 +876,7 @@ for (res in results) {
             p <- p_annotation
         } else {
             p_score <- scplotter::FeatureStatPlot(
-                sobj,
+                plot_obj,
                 features = score_col,
                 plot_type = "dim",
                 reduction = reduction,
