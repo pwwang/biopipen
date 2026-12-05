@@ -1513,7 +1513,7 @@ class ModuleScoreCalculator(Proc):
                 package. For diffmap modules (`kind: "dm"`): `n_pcs` (use PCA
                 embeddings instead of assay data) and other arguments passed
                 to
-                [`destiny::DiffusionMap()`](https://www.rdocumentation.org/packages/destiny/versions/2.0.4/topics/DiffusionMap%20class).
+                [`destiny::DiffusionMap()`](https://www.rdocumentation.org/packages/destiny/versions/2.0.4/topics/DiffusionMap%%20class).
                 The `agg` and `keep` parameters from old versions are removed
                 and ignored.
         ncores (type=int): The number of cores to use for reading and writing the seurat object.
@@ -3288,7 +3288,7 @@ class CellTypeAnnotation(Proc):
             - assay (type=str): The assay to score. If not specified,
                 the default assay will be used.
             - aucMaxRank (type=int): The number of top-ranked genes to
-                calculate the AUC on (default: 5% of the genes).
+                calculate the AUC on (default: 5%% of the genes).
             - normAUC (flag): Whether to normalize the AUC to the maximum
                 possible AUC (default: TRUE).
             - tissue (type=str): Filter the marker table by tissue, e.g.
