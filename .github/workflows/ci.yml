@@ -121,7 +121,11 @@ jobs:
       - name: Delete old test intermediate cache
         env:
           GH_TOKEN: ${{ github.token }}
-        if: steps.restore-test-intermediate.outputs.cache-hit == 'true'
+        # A failed `Run tests` step must still delete the old entry: cache keys are
+        # immutable, so the `if: always()` save below cannot reserve the key while
+        # the stale entry exists and this run's successful intermediates are lost.
+        # Use always() (not !cancelled()) to match the save step's condition.
+        if: always() && steps.restore-test-intermediate.outputs.cache-hit == 'true'
         # Using `--repo` makes it so that this step doesn't require checking out the
         # repo first.
         run: gh cache delete --repo ${{ github.repository }} ${{ steps.restore-test-intermediate.outputs.cache-primary-key }}
