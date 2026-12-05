@@ -831,15 +831,32 @@ for (res in results) {
         next
     }
 
+    # Plot only the cells this case annotated. A case restricted by `subset`
+    # leaves every cell outside it as NA, and plotting that against the whole
+    # object drowns the annotated cells: scplotter still allocates a point for
+    # each NA cell and draws it grey, so a tissue-restricted case renders as a
+    # mostly-grey embedding with the real signal as speckle. Subsetting first
+    # makes the panel show only cells that carry a label (and a score).
+    plot_obj <- sobj
+    made_subset <- FALSE
+    if (!is.null(res$subset_cells) && length(res$subset_cells) > 0) {
+        plot_obj <- subset(sobj, cells = res$subset_cells)
+        made_subset <- TRUE
+        log$info(paste0(
+            "Plotting the report of case '", res$name, "' on its ",
+            ncol(plot_obj), " annotated cells (of ", ncol(sobj), " in the object)"
+        ))
+    }
+
     reduction <- report$reduction
     if (is.null(reduction) || reduction %in% c("dim", "auto")) {
         reduction <- tryCatch(
-            SeuratObject::DefaultDimReduc(sobj),
+            SeuratObject::DefaultDimReduc(plot_obj),
             error = function(e) NULL
         )
     }
     has_reduction <- !is.null(reduction) &&
-        isTRUE(reduction %in% Reductions(sobj))
+        isTRUE(reduction %in% Reductions(plot_obj))
     if (!has_reduction) {
         log$warn(paste0(
             "Skipping the plots of case '", res$name,
@@ -852,7 +869,7 @@ for (res in results) {
             outdir, paste0(slugify(res$name), ".annot.umap")
         )
         p_annotation <- scplotter::CellDimPlot(
-            sobj,
+            plot_obj,
             group_by = anno_col,
             reduction = reduction,
             title = paste0(res$name, ": annotation")
@@ -861,7 +878,7 @@ for (res in results) {
             p <- p_annotation
         } else {
             p_score <- scplotter::FeatureStatPlot(
-                sobj,
+                plot_obj,
                 features = score_col,
                 plot_type = "dim",
                 reduction = reduction,
@@ -875,6 +892,17 @@ for (res in results) {
             p, plot_prefix, report_devpars,
             formats = c("png", report$more_formats)
         )
+
+        # Drop the subset copy now that the plots are written. Cases are drawn
+        # in a loop, so releasing only at the next iteration keeps this case's
+        # subset alive across the report-writing block, and with several cases
+        # two subset copies can be resident at once -- tens of GB on a large
+        # object. Only a copy we made (never `sobj` itself) is released.
+        if (made_subset) {
+            rm(plot_obj)
+            plot_obj <- NULL
+            invisible(gc())
+        }
 
         anno_descr <- paste0(
             "Case `", res$name, "`: the `",

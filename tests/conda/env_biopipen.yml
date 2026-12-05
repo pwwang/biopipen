@@ -79,6 +79,9 @@ dependencies:
   - bioconda::bioconductor-chetah
   # - bioconda::maxit
   # - bioconda::truvari
+  # pywfa is sdist-only on PyPI and its Makefile bakes in -march=native,
+  # tying the binary to the build CPU; take bioconda's portable build.
+  - bioconda::pywfa>=0.6.0
   - bioconda::mquad
   - bioconda::samplot
   - pwwang::r-doubletfinder

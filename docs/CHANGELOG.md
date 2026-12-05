@@ -1,5 +1,14 @@
 # Change Log
 
+## 1.7.0
+
+- fix(ci): take pywfa from bioconda so truvari survives a runner swap (#261)
+- fix(scrna.CellTypeAnnotation): plot the report on the case subset and bump up pipen to 1.3 (#260)
+- fix(scrna.CellTypeAnnotation): plot the report on the case subset (#259)
+- fix(splitpipe_pipeline): restore the libgomp soname link
+- fix(tests): assert the parent_dir path, not its quote style
+- fix(splitpipe.SplitPipeCombine): render parent_dir as a plain path
+
 ## 1.6.1
 
 - fix(tests): add run.env configuration file for SplitPipePipeline test
