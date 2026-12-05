@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.7.1
+
+- fix(scrna.CellTypeAnnotation): escape the `%` in the `aucell.aucMaxRank` help, which made every pipeline's `--help` exit 1 with `TypeError: %o format: an integer is required, not dict`
+- fix(scrna.ModuleScoreCalculator): escape the `%20` in the `DiffusionMap` URL in the `defaults.<more>` help, which raised `TypeError: %c requires int or char`
+- test: add a regression test that renders every annotated help string through argparse, so an unescaped `%` cannot silently break `--help` again
+
 ## 1.7.0
 
 - fix(ci): take pywfa from bioconda so truvari survives a runner swap (#261)
