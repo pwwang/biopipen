@@ -171,6 +171,25 @@ do_case <- function(name) {
         }))
         gseas[[case$each]] <- factor(gseas[[case$each]], levels = each_levels)
 
+        # `summary` and `gsea` need a single numeric `gene_ranks`; with `each` set the
+        # results are split per level, so there is no single rank vector to give them.
+        # Only the table-driven plot types are meaningful here.
+        supported <- c("heatmap", "dot")
+        plot_types <- vapply(
+            case$alleach_plots,
+            function(x) x$plot_type %||% "summary",
+            character(1)
+        )
+        unsupported <- setdiff(unique(plot_types), supported)
+        if (length(unsupported) > 0) {
+            log$warn(paste0(
+                "  alleach_plots supports only '", paste(supported, collapse = "', '"),
+                "'. Skipping: ", paste(unsupported, collapse = ", "),
+                " (they require a single numeric `gene_ranks`, undefined when `each` is set)."
+            ))
+            case$alleach_plots <- case$alleach_plots[plot_types %in% supported]
+        }
+
         for (plotname in names(case$alleach_plots)) {
             plotargs <- case$alleach_plots[[plotname]]
             plotargs <- extract_vars(plotargs, "descr", "devpars", allow_nonexisting = TRUE)
@@ -181,7 +200,18 @@ do_case <- function(name) {
                 plotargs$show_column_names <- plotargs$show_column_names %||% TRUE
             }
 
-            p <- do_call(VizGSEA, plotargs)
+            p <- tryCatch(
+                do_call(VizGSEA, plotargs),
+                error = function(e) {
+                    log$warn(paste0(
+                        "  Skipping alleach plot '", plotname, "': ", conditionMessage(e)
+                    ))
+                    NULL
+                }
+            )
+            if (is.null(p)) {
+                next
+            }
 
             outprefix <- file.path(info$prefix, paste0("all.", slugify(plotname)))
             save_plot(p, outprefix, devpars, formats = "png")
