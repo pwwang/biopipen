@@ -119,4 +119,6 @@ dependencies:
     - umap-learn  # for Seurat's RunUMAP with umap.method="umap-learn"
     - python-igraph  # scanpy's leiden clustering (maca-wrapper.py)
     - leidenalg  # scanpy's leiden clustering (maca-wrapper.py)
-    - truvari
+    # Pinned: truvari>=5.5 pulls pyabpoa (sdist-only, -march=native).
+    # Bump together with the conda CACHE_NUMBER in ci.yml.
+    - truvari==5.5.0

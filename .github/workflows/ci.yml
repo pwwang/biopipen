@@ -45,11 +45,18 @@ jobs:
         env:
           TAR_OPTIONS: "--no-same-owner --no-same-permissions"
           # Bumped to 2 to drop the prebuilt pywfa from the cached env
-          CACHE_NUMBER: 2
+          # Bumped to 3 to rebuild pyabpoa without -march=native (see below)
+          CACHE_NUMBER: 3
 
       - name: Create conda environments (if not cached)
         if: steps.restore-conda.outputs.cache-hit != 'true'
         run: |
+          # pyabpoa (a truvari>=5.5 dependency, sdist-only on PyPI) compiles with
+          # `-march=native` on x86_64 unless SSE2/SSE4/AVX2/AVX512BW is set. The
+          # env is cached but runners are re-drawn every run, so a cached AVX-512
+          # build landing on an AVX2-only runner dies with `Illegal instruction`
+          # inside `truvari bench`. Force the AVX2 baseline.
+          export AVX2=1
           for envfile in tests/conda/env_*.yml; do
             bname=$(basename $envfile .yml)
             envname=${bname:4}
@@ -70,6 +77,26 @@ jobs:
         run: |
           conda info
           conda env list
+
+      - name: Check compiled extensions run on this runner
+        # The conda env cache is keyed on the env yml fingerprint only, so a cached
+        # env may have been built on a runner with a different CPU. Catch that here
+        # in seconds instead of as a mid-suite `Illegal instruction (core dumped)`.
+        run: |
+          for envfile in tests/conda/env_*.yml; do
+            bname=$(basename $envfile .yml)
+            envname=${bname:4}
+            echo "::group::Checking compiled extensions in: $envname"
+            if ! conda run --no-capture-output -n $envname python -c \
+                "import numpy, pandas, pysam, pywfa, pyabpoa"; then
+              echo "::warning::Compiled deps of '$envname' do not run on this runner (likely -march=native); rebuilding pyabpoa for AVX2"
+              AVX2=1 conda run --no-capture-output -n $envname pip install \
+                --force-reinstall --no-cache-dir --no-binary :all: "pyabpoa>=1.5.6"
+              conda run --no-capture-output -n $envname python -c \
+                "import numpy, pandas, pysam, pywfa, pyabpoa"
+            fi
+            echo "::endgroup::"
+          done
 
       - name: Install biopipen in conda environments
         run: |
@@ -111,7 +138,9 @@ jobs:
           path: tests/running
           key: test-intermediates-${{ env.CACHE_NUMBER }}
         env:
-          CACHE_NUMBER: 1
+          # Bumped to 2: the 2026-12-05 intermediates hid a SIGILL in truvari
+          # (cached, never executed). Start from a clean slate once.
+          CACHE_NUMBER: 2
           ACTIONS_CACHE_SERVICE_V2: true
 
       - name: Run tests
