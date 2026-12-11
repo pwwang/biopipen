@@ -119,7 +119,7 @@ resolution-markers = [
 ]
 dependencies = [
     { name = "exceptiongroup", marker = "python_full_version == '3.10.*'" },
-    { name = "idna", version = "3.21", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "idna", version = "3.22", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "typing-extensions", marker = "python_full_version >= '3.10' and python_full_version < '3.15'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
@@ -129,14 +129,14 @@ wheels = [
 
 [[package]]
 name = "argx"
-version = "0.4.6"
+version = "0.4.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "python-simpleconf" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/a6/477de766eb596c46322b2dcc44aa9a367498b6c08439513e5b791bbe94f1/argx-0.4.6.tar.gz", hash = "sha256:14c7dbb399b19b07c865c17af7128e921852c09c95082229366317f261708f76", size = 151952, upload-time = "2026-11-29T00:06:28.669Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/b2/3e9fe2762f9b0b44dd847ace5670017575dbacbf82baed2eb96ba4306274/argx-0.4.7.tar.gz", hash = "sha256:a216a1a8e70def8a886cb364fe878929eef2edfab25658af0b2d02b29ada4bc0", size = 152934, upload-time = "2026-12-05T22:05:14.164Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f0/d5/e4ea578ead3efacde8a0484458f5a385e721415586e39df7da0b2da7f646/argx-0.4.6-py3-none-any.whl", hash = "sha256:d7a6759104599ab3bd73a3b549d44a0b79db1c3add91ee36cf0446c9300fb500", size = 20175, upload-time = "2026-11-29T00:06:27.633Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/2a/154964eff456d816298e472766d1167d07c3069e151a6a3cc5bfb8d8f4be/argx-0.4.7-py3-none-any.whl", hash = "sha256:720ec75ab516b64dd7d494ffe78a0a383b8832cbbcd82c5b6804fbeb420e8d3c", size = 20315, upload-time = "2026-12-05T22:05:13.24Z" },
 ]
 
 [[package]]
@@ -349,7 +349,7 @@ dependencies = [
     { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "pathspec", marker = "python_full_version >= '3.10'" },
     { name = "platformdirs", version = "4.12.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
-    { name = "platformdirs", version = "4.14.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "platformdirs", version = "4.14.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "plumbum", marker = "python_full_version >= '3.10'" },
     { name = "pydantic", version = "2.14.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "pygments", marker = "python_full_version >= '3.10'" },
@@ -675,7 +675,7 @@ dependencies = [
     { name = "anyio", version = "4.16.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "certifi", marker = "python_full_version >= '3.10'" },
     { name = "httpcore", marker = "python_full_version >= '3.10'" },
-    { name = "idna", version = "3.21", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "idna", version = "3.22", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz", hash = "sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593", size = 141642, upload-time = "2026-11-26T15:58:37.028Z" }
 wheels = [
@@ -764,7 +764,7 @@ wheels = [
 
 [[package]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -784,9 +784,9 @@ resolution-markers = [
     "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.10.*'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb", size = 225738, upload-time = "2026-12-04T01:41:56.416Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed", size = 227462, upload-time = "2026-12-10T23:00:32.737Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7", size = 69750, upload-time = "2026-12-04T01:41:55.252Z" },
+    { url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4", size = 70668, upload-time = "2026-12-10T23:00:31.536Z" },
 ]
 
 [[package]]
@@ -1267,7 +1267,7 @@ dependencies = [
     { name = "mergedeep" },
     { name = "platformdirs", version = "4.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "platformdirs", version = "4.12.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.10.*'" },
-    { name = "platformdirs", version = "4.14.9", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "platformdirs", version = "4.14.10", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pyyaml", version = "6.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "pyyaml", version = "6.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
@@ -1790,11 +1790,11 @@ wheels = [
 
 [[package]]
 name = "panpath"
-version = "0.5.0"
+version = "0.5.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/a0/ed/e810c93229b218686b6ca7067339bb211faeeacff1ad652243c55087636a/panpath-0.5.0.tar.gz", hash = "sha256:9a0c6467ef5a376bca78e3e328677c874e1040e15e7a240ac718e2ad233e0257", size = 798846, upload-time = "2026-12-01T02:19:07.704Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/43/0b/7c8add7142de69903d952757cde09e951379bb6c07543f00d99685dad759/panpath-0.5.2.tar.gz", hash = "sha256:55c7e7f68961daeb09d886f59a54747658fdd9cde55cd557d47777e4665d2731", size = 806836, upload-time = "2026-12-07T20:54:17.44Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f5/20/39d001b1e9b9c2d4e703a754aa458952445cfe7e3cef667b632825dd2b45/panpath-0.5.0-py3-none-any.whl", hash = "sha256:e1488c109add194f7fbb848ee5d75eb2ead815bfce3845801e8daaa3cb55384d", size = 79106, upload-time = "2026-12-01T02:19:06.788Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/39/02f5932bd1dba293b3a0fced62b30df9a459f8f3344f6682c6bbf0953d8f/panpath-0.5.2-py3-none-any.whl", hash = "sha256:5447737daee24bcb3fca33bb50568f63295fa8b581391c7c287769bf2c5046db", size = 80444, upload-time = "2026-12-07T20:54:16.554Z" },
 ]
 
 [[package]]
@@ -1884,7 +1884,7 @@ dependencies = [
     { name = "pipen-log2file" },
     { name = "psutil" },
     { name = "python-slugify", version = "8.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "python-slugify", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "python-slugify", version = "9.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "quart", version = "0.20.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "quart", version = "0.22.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11' and python_full_version < '3.13'" },
     { name = "quart", version = "0.23.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
@@ -1952,19 +1952,19 @@ wheels = [
 
 [[package]]
 name = "pipen-poplog"
-version = "1.1.9"
+version = "1.1.10"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pipen" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5f/00/1c2305f3702242fb1750ba28c249f9ec00de230b7b76df5ebfd5c11adcf1/pipen_poplog-1.1.9.tar.gz", hash = "sha256:8c5d365d3424b2df7f14aefbe6563751d4f94b890737cccc3b3c6f4f943a4cf2", size = 470824, upload-time = "2026-12-04T20:36:46.011Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ea/4b/03a99a383f8d65349aee6600f545f6db40019a25ad9e03dc2c11937997ae/pipen_poplog-1.1.10.tar.gz", hash = "sha256:11a46fd302e14618698246dbf1260b608ec609acd0d44611bf310d4fac758f4b", size = 596961, upload-time = "2026-12-07T04:23:10.435Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8e/fa/a10b732b7657bfd6ab74682613a5a90309ff8760d0413b88d3818fe487ae/pipen_poplog-1.1.9-py3-none-any.whl", hash = "sha256:43113dd241868e2fff117d9d93225dd87f2c3779eb9131816374b3b6a0ebfee3", size = 7588, upload-time = "2026-12-04T20:36:45.077Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/0b/180e72278874f6f3ab01f35ab0443bd26bf6fb14143ac4e05d96898f4c7e/pipen_poplog-1.1.10-py3-none-any.whl", hash = "sha256:8ad58603f38d202881fc9da3776fa0ccaf527bc2b39de3408663d5f0dbd0b42d", size = 7596, upload-time = "2026-12-07T04:23:09.668Z" },
 ]
 
 [[package]]
 name = "pipen-report"
-version = "1.3.4"
+version = "1.3.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "copier", version = "9.10.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
@@ -1976,23 +1976,23 @@ dependencies = [
     { name = "markdown", version = "3.11.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pipen" },
     { name = "python-slugify", version = "8.0.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "python-slugify", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "python-slugify", version = "9.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f2/8c/47296e9c0726aac1cd2d0d96ba8df66d1d11c17013ab9b78e3507da59e6b/pipen_report-1.3.4.tar.gz", hash = "sha256:5111b0a6fe3afb37acc70f3853c6c89d0dcaba2024557393b8d167eb252cdedf", size = 7367793, upload-time = "2026-12-04T23:03:08.123Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/de/94/7d4514902b586c690c763633cce2bc27803712dec2d194ec2d12d961dc7b/pipen_report-1.3.5.tar.gz", hash = "sha256:7316a5e77623155d19040dcd685a89442ad2a17c02e15d1205ef12342bdb5cd5", size = 7372132, upload-time = "2026-12-09T21:38:55.814Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/e5/1de6ab36326fd1e5c8211ddaa68bfc9b2cdecb628d4b6264c808ab8e7872/pipen_report-1.3.4-py3-none-any.whl", hash = "sha256:9b17a074bd798b2a28148f78e5c1be4001339dfb6b2c32768a1352444679c4fe", size = 94837, upload-time = "2026-12-04T23:03:06.717Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/b5/86b11892abefe29c4cb8fe9bc787995b033096d1a125592e884a64a833d0/pipen_report-1.3.5-py3-none-any.whl", hash = "sha256:a1458837ff565fc5624a491a312d16ac939fc6aaa819a964321bab27929f8a13", size = 95538, upload-time = "2026-12-09T21:38:54.534Z" },
 ]
 
 [[package]]
 name = "pipen-runinfo"
-version = "1.1.7"
+version = "1.1.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pipen" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/df/a2/607a9a093053f007e41c54b7ef4107d5a8deaac4bec7bf661141690579dd/pipen_runinfo-1.1.7.tar.gz", hash = "sha256:d821de49f08d39f14923a490a5cd6fd9dd676146e8413f421aef99959af413b3", size = 451377, upload-time = "2026-12-04T20:38:33.884Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f0/31/16db6f90ae9e56fbda91b5a558cb00af129301139b485f1f1b46d24590bf/pipen_runinfo-1.1.8.tar.gz", hash = "sha256:22997fa187b2e08118c1ae94e3af482ffb008e4daf4fa83bc6a11ca2f577a9cf", size = 455050, upload-time = "2026-12-09T19:13:02.744Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/36/0214647446d585687de103f08be854aa9497964e33a20e8dfde1cab914b2/pipen_runinfo-1.1.7-py3-none-any.whl", hash = "sha256:5d9998d3d1796f95cb79191d1582c07228abca54e5f16ef245d7a36b6a05772d", size = 7807, upload-time = "2026-12-04T20:38:32.933Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/27/0ad54821d7fc0b8bdc0b1e79d462c6306017151faa00a19ab954acdd5e69/pipen_runinfo-1.1.8-py3-none-any.whl", hash = "sha256:b917d47922fb52e258930d6aa05195cc6fffcd02e7eefa0e3f55dc34cc12e8ba", size = 7809, upload-time = "2026-12-09T19:13:01.488Z" },
 ]
 
 [[package]]
@@ -2033,7 +2033,7 @@ wheels = [
 
 [[package]]
 name = "platformdirs"
-version = "4.14.9"
+version = "4.14.10"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -2052,9 +2052,9 @@ resolution-markers = [
     "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform == 'emscripten'",
     "python_full_version >= '3.11' and python_full_version < '3.11.5' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d6/96/549558270586699a271a18b1111482dc3fc39baa0ef61d183e230d2c961d/platformdirs-4.14.9.tar.gz", hash = "sha256:c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d", size = 87729, upload-time = "2026-11-27T20:53:44.721Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz", hash = "sha256:4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0", size = 88600, upload-time = "2026-12-09T02:06:06.528Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl", hash = "sha256:d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea", size = 94272, upload-time = "2026-11-27T20:53:43.511Z" },
+    { url = "https://files.pythonhosted.org/packages/30/d1/e53f93d1c9aa896c5ac3519fe96f159a04b7f2c141ffe44c5791014ea0ac/platformdirs-4.14.10-py3-none-any.whl", hash = "sha256:07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207", size = 94491, upload-time = "2026-12-09T02:06:04.913Z" },
 ]
 
 [[package]]
@@ -2667,7 +2667,7 @@ wheels = [
 
 [[package]]
 name = "python-slugify"
-version = "9.2.0"
+version = "9.2.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -2690,9 +2690,9 @@ resolution-markers = [
 dependencies = [
     { name = "text-unidecode", marker = "python_full_version >= '3.10'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5a/e6/8527e71118340258eb7e81def3f4377924528eda1e1be70fad008a31b70f/python_slugify-9.2.0.tar.gz", hash = "sha256:cee32948083476013804de1667724fb1362dacb71e47b1d5d92adf8db6ee3298", size = 69018, upload-time = "2026-11-16T19:48:49.12Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1a/79/e372831f1d0f467731876d01ce3ed7caa4377cc63ade39104ad655e2c116/python_slugify-9.2.1.tar.gz", hash = "sha256:6fc4952279d6f757f4d1a3f4818a2a712d17aeaa38e5123a44bda56df81fe37c", size = 69991, upload-time = "2026-12-07T14:00:40.036Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/ef/ba954e68262a1f658d0e127ecb0282c737ad18b215baf686e6a0e60a9bf8/python_slugify-9.2.0-py3-none-any.whl", hash = "sha256:7298dcfc65e9ccdf834b3c398f163af0d09a9a8fc1ee6a7b2dffd8d38bfb756e", size = 17169, upload-time = "2026-11-16T19:48:48.009Z" },
+    { url = "https://files.pythonhosted.org/packages/97/c1/0ccb7dcc3c1101c9b08fff8b82997010dc1a7356755092e7e5142079adfe/python_slugify-9.2.1-py3-none-any.whl", hash = "sha256:e8632a79ae1acda22ce0fc0d57e996dcd996fcb8fab6e4bfdf94c60ad7bfa0d8", size = 17558, upload-time = "2026-12-07T14:00:38.991Z" },
 ]
 
 [[package]]
@@ -3556,7 +3556,7 @@ wheels = [
 
 [[package]]
 name = "xqute"
-version = "2.3.2"
+version = "2.3.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiofiles" },
@@ -3564,9 +3564,9 @@ dependencies = [
     { name = "rich" },
     { name = "simplug" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/63/eb/b6f861187304b87fcbeb147621202c44b83b3d011044c13d645cff78b5ff/xqute-2.3.2.tar.gz", hash = "sha256:c19ff15a574ca040c9bbddd4dae6ae37a8573be993c92f89a0d18494207377c1", size = 756184, upload-time = "2026-12-04T22:43:14.804Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e3/26/f9d3cff558823e01ae96a9ae09b36589958805e9d58fc495f750e3134b0c/xqute-2.3.5.tar.gz", hash = "sha256:25a06ff588e6512fa0516033e586de22d388102aeb31f76e7896c047dd726b30", size = 768959, upload-time = "2026-12-07T03:08:58.945Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/64/65/6c5fd4544ac3ead1b371b43e6efdbfe881e6aca6b450ea97be56d14f2d2c/xqute-2.3.2-py3-none-any.whl", hash = "sha256:b51e69de6df93cea4a9dde98ceea813bce91c70cb9cccdcb91714f5e0142c4d3", size = 61032, upload-time = "2026-12-04T22:43:13.303Z" },
+    { url = "https://files.pythonhosted.org/packages/5a/33/1a9f3ac5710980e0c5acebf2674f1e3b0e7f6cdfbfc4f47506f20c4b633f/xqute-2.3.5-py3-none-any.whl", hash = "sha256:7ba846bea46206961e63bf61d332d614b9c18943ccabd82adf660c87200bbde8", size = 67970, upload-time = "2026-12-07T03:08:57.782Z" },
 ]
 
 [[package]]

@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.7.2
+
+- fix(scrna.ScFGSEA): enhance error handling for alleach plots and warn on unsupported plot types
+- ci: update CACHE_NUMBER and pin truvari version to ensure compatibility with pyabpoa
+- ci: ensure old test intermediate cache is deleted even on failure
+
 ## 1.7.1
 
 - fix(scrna.CellTypeAnnotation): escape the `%` in the `aucell.aucMaxRank` help, which made every pipeline's `--help` exit 1 with `TypeError: %o format: an integer is required, not dict`
