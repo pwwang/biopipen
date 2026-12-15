@@ -1,0 +1,130 @@
+{
+ "repo": "biopipen",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.54,
+  "tail": ".............                                                            [100%]\n============================= slowest 5 durations ==============================\n0.40s call     tests/property/test_config_and_process.py::test_require_package_python_interpreter\n0.16s call     tests/property/test_config_and_process.py::test_run_command_inherits_environment\n0.07s call     tests/property/test_config_and_process.py::test_config_items_missing_keys_return_none\n0.06s call     tests/property/test_config_and_process.py::test_run_command_bufsize_one_uses_text_streams\n0.06s call     tests/property/test_filters.py::test_r_todot_replaces_dashes_in_all_keys\n13 passed in 1.32s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_filters.py::test_dict_to_cli_args_exclude_and_invariants",
+   "pre_fix_commit": "3346f98446a6ce67d71cdbbb168d6a4a89d7d01d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.4,
+   "tail": "    |     dashify=False,  # or any other generated value\n    |     prefix=None,  # or any other generated value\n    |     dup_key=False,  # or any other generated value\n    |     sep=None,  # or any other generated value\n    | )\n    +------------------------------------\n=========================== short test summary info ============================\nFAILED tests/property/test_filters.py::test_dict_to_cli_args_exclude_and_invariants\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.92s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_filters.py::test_r_sortkeys_default_false_preserves_insertion_order",
+   "pre_fix_commit": "ecdf87446ffc8e1f5e5d5dddf4d81e6332fc3409",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.7,
+   "tail": "E     ?       -\nE     + list(`0`=NULL,`00`=NULL)\nE     ?                 +\nE   Failing test case: test_r_sortkeys_default_false_preserves_insertion_order(\nE       items=[('00', None), ('0', None)],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_filters.py::test_r_sortkeys_default_false_preserves_insertion_order\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.48s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_filters.py::test_r_todot_replaces_dashes_in_all_keys",
+   "pre_fix_commit": "3275d6b75b59d8e85246f1e53cbf9622d99a4d67",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/property/test_filters.py:8: in <module>\n    from biopipen.core.filters import dict_to_cli_args, r\nbiopipen/core/filters.py:5: in <module>\n    import cmdy\nE   ModuleNotFoundError: No module named 'cmdy'\n=========================== short test summary info ============================\nERROR tests/property/test_filters.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_filters.py::test_r_skip_preserves_outer_key_levels",
+   "pre_fix_commit": "6a06a12991905668f781f3f44a23c12d0505246b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "E       # The test always failed when commented parts were varied together.\nE       k0='-',  # or any other generated value\nE       k1='-',  # or any other generated value\nE       k2='-',  # or any other generated value\nE       skip=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_filters.py::test_r_skip_preserves_outer_key_levels\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.66s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_vcf.py::test_vcf_info_flags_roundtrip",
+   "pre_fix_commit": "1b69655d9ce0f6da550a5bc6fdd8906f01d4a0e5",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "/home/pwwang/miniconda3/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/property/test_vcf.py:6: in <module>\n    from biopipen.utils.vcf import (\nE   ModuleNotFoundError: No module named 'biopipen.utils.vcf'\n=========================== short test summary info ============================\nERROR tests/property/test_vcf.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.08s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_vcf.py::test_vcf_sample_format_keys_alignment",
+   "pre_fix_commit": "f7d62c26acf9360b06f1f4a237831dec81e52cd4",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.6,
+   "tail": "E   TypeError: Samples.from_strs() takes 2 positional arguments but 3 were given\nE   Failing test case: test_vcf_sample_format_keys_alignment(\nE       # The test always failed when commented parts were varied together.\nE       fmt_keys=['0'],  # or any other generated value\nE       rows=[['']],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_vcf.py::test_vcf_sample_format_keys_alignment - Ty...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.46s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_vcf.py::test_vcf_fix_vcffile_gzip_equivalence_and_idempotence",
+   "pre_fix_commit": "4c80e4619807164f458147a25b4f9c8abe7348c9",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.5,
+   "tail": "_fix_vcffile_gzip_equivalence_and_idempotence(\nE       # The test always failed when commented parts were varied together.\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-427/test_vcf_fix_vcffile_gzip_equi0'),\nE       target_id='rs1',  # or any other generated value\nE       new_dp=0,  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_vcf.py::test_vcf_fix_vcffile_gzip_equivalence_and_idempotence\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.28s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_vcf.py::test_vcf_fix_header_appends_all_contigs_and_roundtrips",
+   "pre_fix_commit": "f34cf81a937d931e726b262efb6d58a09456a042",
+   "outcome": "PASSED_pre_fix(not_demonstrated)",
+   "rc": 0,
+   "wall_s": 1.2,
+   "tail": ".                                                                        [100%]\n1 passed in 0.13s",
+   "attempts": 4
+  },
+  {
+   "nodeid": "tests/property/test_config_and_process.py::test_config_items_missing_keys_return_none",
+   "pre_fix_commit": "4055a62eed8ef4fba0a5f1be430af72a9e22143d",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.2,
+   "tail": "tests/property/test_config_and_process.py:17: in <module>\n    from biopipen.core.config import ConfigItems\nbiopipen/core/config.py:34: in <module>\n    config = Config(with_profile=False)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Config() takes no arguments\n=========================== short test summary info ============================\nERROR tests/property/test_config_and_process.py - TypeError: Config() takes n...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.07s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_config_and_process.py::test_require_package_resolves_distribution_names",
+   "pre_fix_commit": "f4ff501f79e56e7b619b24b2f882d5f4532ca662",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "biopipen/utils/misc.py:9: in <module>\n    from biopipen.core.filters import dict_to_cli_args  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbiopipen/core/filters.py:11: in <module>\n    from yunpath import CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_config_and_process.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_config_and_process.py::test_require_package_python_interpreter",
+   "pre_fix_commit": "efbd7db2f9f77c5c9349731cdb6face26d81d4d6",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "biopipen/utils/misc.py:9: in <module>\n    from biopipen.core.filters import dict_to_cli_args  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbiopipen/core/filters.py:11: in <module>\n    from yunpath import CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_config_and_process.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_config_and_process.py::test_run_command_inherits_environment",
+   "pre_fix_commit": "1c86982b70e6d063acd577e7b70b84e2b578cd61",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.5,
+   "tail": "package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/property/test_config_and_process.py:18: in <module>\n    from biopipen.utils.misc import require_package, run_command\nE   ImportError: cannot import name 'require_package' from 'biopipen.utils.misc' (/home/pwwang/github/.opt-run/property/prefix/biopipen-1c86982b70/biopipen/utils/misc.py)\n=========================== short test summary info ============================\nERROR tests/property/test_config_and_process.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.26s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_config_and_process.py::test_run_command_bufsize_one_uses_text_streams",
+   "pre_fix_commit": "c28e91f9820dd03ef37991d6fc9c43b6cfe90692",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "biopipen/utils/misc.py:9: in <module>\n    from biopipen.core.filters import dict_to_cli_args  # noqa: F401\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nbiopipen/core/filters.py:11: in <module>\n    from yunpath import CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_config_and_process.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}
