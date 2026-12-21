@@ -629,6 +629,58 @@ def assert_mapquery_case_projections(pipen, procname):
     assert "MAPQUERY_PROJECTIONS_OK" in result.stdout
 
 
+def get_col_non_na(pipen, procname, colname):
+    """Return (non-NA cells, all cells) of a metadata column in the RDS"""
+    proc = get_proc(pipen, procname)
+    rds = proc.workdir.joinpath("0", "output", "pbmc3k.annotated.RDS")
+    script = f"""
+        suppressMessages(library(Seurat))
+        obj <- readRDS({str(rds)!r})
+        cat("NONNA:", sum(!is.na(obj@meta.data[[{colname!r}]])), "\\n", sep = "")
+        cat("NCELLS:", ncol(obj), "\\n", sep = "")
+    """
+    result = subprocess.run(
+        ["Rscript", "-e", script],
+        capture_output=True, text=True, check=True,
+    )
+    nonna = None
+    ncells = None
+    for line in result.stdout.splitlines():
+        if line.startswith("NONNA:"):
+            nonna = int(line[6:])
+        elif line.startswith("NCELLS:"):
+            ncells = int(line[7:])
+    return nonna, ncells
+
+
+def assert_report_subset_log(pipen, procname, case, colname):
+    """A case with a `subset` plots its report on only the cells it annotated.
+
+    Regression: the report plotted the whole object, so scplotter drew every
+    cell outside the subset as a grey point. The subset branch logs the size it
+    plots, which must be exactly the number of cells the case annotated.
+    """
+    annotated, ncells = get_col_non_na(pipen, procname, colname)
+    assert 0 < annotated < ncells, (
+        f"{procname}/{case}: expected the case to annotate a strict subset, "
+        f"got {annotated} of {ncells} cells"
+    )
+    stdout = get_proc(pipen, procname).workdir.joinpath(
+        "0", "job.stdout"
+    ).read_text()
+    expected = (
+        f"Plotting the report of case '{case}' on its {annotated} "
+        f"annotated cells (of {ncells} in the object)"
+    )
+    assert stdout.count(expected) == 1, (
+        f"{procname}/{case}: expected exactly one subset report log line "
+        f"{expected!r}; found:\n  "
+        + "\n  ".join(
+            line for line in stdout.splitlines() if "Plotting the report" in line
+        )
+    )
+
+
 def check_marker_filters_r():
     """Negative checks for the tissue/cancer/species marker filters in
     the marker-table helpers in biopipen.utils (an explicit filter that cannot
@@ -963,6 +1015,19 @@ def testing(pipen):
     # Two mapquery cases on disjoint subsets: each keeps its reference
     # projection under <case>.ref.umap, with coordinates only for its subset
     assert_mapquery_case_projections(pipen, "CellTypeAnnotationMapQuerySubsets")
+
+    # A case with a `subset` plots the report on only the cells it annotated
+    # (regression: the whole object was plotted, with every NA cell grey)
+    assert_report_subset_log(
+        pipen, "CellTypeAnnotationMapQuerySubsets", "CaseA", "CaseA_CellType"
+    )
+    assert_report_subset_log(
+        pipen, "CellTypeAnnotationMapQuerySubsets", "CaseB", "CaseB_CellType"
+    )
+    # A case without a subset plots the whole object and logs no subset line
+    assert "Plotting the report of case" not in get_proc(
+        pipen, "CellTypeAnnotation"
+    ).workdir.joinpath("0", "job.stdout").read_text()
 
 
 if __name__ == "__main__":
