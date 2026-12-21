@@ -1,5 +1,15 @@
 # Change Log
 
+## 1.7.3
+
+- chore: bump pipen-cli-run==1.0.9
+- ci: update conda install command to include 'dev' group
+- test: spread invariant tests into core and utils
+- test(scrna.CellTypeAnnotation): cover the report case subset
+- test: property tests for historical bug fixes (#266)
+- test: implicit invariants audit: proofs, argued-only invariants and minimized counterexamples (#265)
+- fix(scrna): make PseudoBulkDEG work with multi-column aggregate_by
+
 ## 1.7.2
 
 - fix(scrna.ScFGSEA): enhance error handling for alleach plots and warn on unsupported plot types
