@@ -104,7 +104,7 @@ jobs:
             bname=$(basename $envfile .yml)
             envname=${bname:4}
             echo "::group::Installing biopipen in environment: $envname"
-            conda run --no-capture-output -n $envname uv pip install --system -e .[runinfo]
+            conda run --no-capture-output -n $envname uv pip install --system --group dev -e .[runinfo]
 
             echo "::endgroup::"
           done
