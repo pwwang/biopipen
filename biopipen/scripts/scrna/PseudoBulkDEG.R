@@ -689,6 +689,14 @@ run_case <- function(name) {
         return(invisible())
     }
 
+    # `AggregateExpressionPseudobulk()` names the columns of the aggregated matrix by
+    # joining every `aggregate_by` value with "_", while `attr(., "meta")` keeps those
+    # columns separate. `RunDEGAnalysis()` then renames meta column 1 to `Sample` and
+    # indexes `exprs[, meta$Sample]`, so any `aggregate_by` with more than one column
+    # misses every subscript and raises `subscript out of bounds`. Provide the joined
+    # key explicitly, which makes the lookup a no-op for the single-column case.
+    attr(exprs, "meta")$Sample <- colnames(exprs)
+
     markers <- tryCatch(
         {
             RunDEGAnalysis(

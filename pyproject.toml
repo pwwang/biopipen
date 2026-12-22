@@ -68,6 +68,9 @@ include = [ "biopipen/**/*.py" ]
 reportMissingImports = false
 
 [dependency-groups]
+dev = [
+    "hypothesis>=6.141.1",
+]
 docs = [
     "mkapi-fix>=0.1.1",
     "mkdocs>=1.6.1,<2",

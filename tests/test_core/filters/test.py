@@ -1,5 +1,7 @@
+import shlex
 from unittest import TestCase, main
 from pathlib import Path
+from hypothesis import given, settings, strategies as st
 from biopipen.core.filters import dict_to_cli_args, r
 
 
@@ -87,6 +89,29 @@ class TestFilters(TestCase):
             dict_to_cli_args({"a": 1, "_": 3, "a_b": 4, "": 2}, dashify=True),
             ["2", "-a", "1", "--a-b", "4", "3"]
         )
+
+    def test_dict_to_cli_args_rejects_bad_sep_dup_key(self):
+        with self.assertRaises(ValueError):
+            dict_to_cli_args({"a": [1, 2]}, sep=None, dup_key=False)
+        with self.assertRaises(ValueError):
+            dict_to_cli_args({"a": [1, 2]}, sep="=", dup_key=False)
+
+    @given(
+        st.dictionaries(
+            st.text(alphabet="abc", min_size=1, max_size=2),
+            st.one_of(
+                st.integers(-50, 50),
+                st.text(alphabet="abc", max_size=4),
+                st.lists(st.text(alphabet="abc", max_size=4), max_size=3),
+            ),
+            max_size=4,
+        )
+    )
+    @settings(max_examples=100, deadline=None)
+    def test_dict_to_cli_args_join_roundtrip(self, dic):
+        toks = dict_to_cli_args(dic, join=False)
+        joined = dict_to_cli_args(dic, join=True)
+        self.assertEqual(shlex.split(joined), toks)
 
     def test_r(self):
         self.assertEqual(r(True), "TRUE")
