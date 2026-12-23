@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Invariants - biopipen</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="//use.fontawesome.com/releases/v5.8.1/css/all.css" rel="stylesheet" />
+        <link href="//use.fontawesome.com/releases/v5.8.1/css/v4-shims.css" rel="stylesheet" />
+        <link href="../css/mkapi-common.css" rel="stylesheet" />
+        <link href="../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Invariants";
+        var mkdocs_page_input_path = "invariants.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.configure({ ignoreUnescapedHTML: true }); hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="..">
+          <img src="../img/logo.png" class="logo" alt="Logo"/>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="nav-scrollable-wrapper">
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipelines/cnvkit_pipeline/">CNVkit Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipelines/cellranger_pipeline/">CellRanger Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipelines/pipseeker_pipeline/">Pipseeker Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pipelines/splitpipe_pipeline/">SplitPipe Pipeline</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">API</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="#">biopipen.utils</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.utils/">biopipen.utils</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.utils.vcf/">biopipen.utils.vcf</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.utils.gene/">biopipen.utils.gene</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.utils.reference/">biopipen.utils.reference</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.utils.misc/">biopipen.utils.misc</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="#">biopipen.ns</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns/">biopipen.ns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.tcr/">biopipen.ns.tcr</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.stats/">biopipen.ns.stats</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.splitpipe_pipeline/">biopipen.ns.splitpipe_pipeline</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.bam/">biopipen.ns.bam</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.cellranger_pipeline/">biopipen.ns.cellranger_pipeline</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.splitpipe/">biopipen.ns.splitpipe</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.cnv/">biopipen.ns.cnv</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.regulatory/">biopipen.ns.regulatory</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.cnvkit_pipeline/">biopipen.ns.cnvkit_pipeline</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.scrna_metabolic_landscape/">biopipen.ns.scrna_metabolic_landscape</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.rnaseq/">biopipen.ns.rnaseq</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.cnvkit/">biopipen.ns.cnvkit</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.protein/">biopipen.ns.protein</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.delim/">biopipen.ns.delim</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.scrna/">biopipen.ns.scrna</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.bed/">biopipen.ns.bed</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.tcgamaf/">biopipen.ns.tcgamaf</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.gsea/">biopipen.ns.gsea</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.vcf/">biopipen.ns.vcf</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.gene/">biopipen.ns.gene</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.plot/">biopipen.ns.plot</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.cellranger/">biopipen.ns.cellranger</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.misc/">biopipen.ns.misc</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.web/">biopipen.ns.web</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.pipseeker/">biopipen.ns.pipseeker</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.ns.snp/">biopipen.ns.snp</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="#">biopipen.core</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.core/">biopipen.core</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.core.defaults/">biopipen.core.defaults</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.core.proc/">biopipen.core.proc</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.core.testing/">biopipen.core.testing</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.core.config/">biopipen.core.config</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../api/biopipen.core.filters/">biopipen.core.filters</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../CHANGELOG/">Change log</a>
+                </li>
+              </ul>
+      </div>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">biopipen</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Invariants</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/pwwang/biopipen/edit/master/docs/invariants.md">Edit on pwwang/biopipen</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="implicit-invariants-biopipen">Implicit invariants — <code>biopipen</code></h2>
+<p>Scope: <code>biopipen</code> core filters (<code>dict_to_cli_args</code>, <code>r</code>), VCF/header utilities, and misc command/table helpers. <code>biopipen</code> has 146 Python files; the process/<code>ns/</code> modules were not exhaustively audited (marked unverified).</p>
+<p>Status legend: <strong>proven</strong> = step-by-step argument from cited lines (plus tests where noted); <strong>argued-only</strong> = argued from cited lines and/or a bounded hypothesis search, not a proof; <strong>counterexample found</strong> = minimized failing case saved as an <code>xfail</code> test in <code>tests/test_invariants.py</code>; <strong>unverified</strong> = not established.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Invariant</th>
+<th>Location</th>
+<th>Status</th>
+<th>Opt-relevant</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INV-1</td>
+<td><code>HeaderGeneral.from_str(line)</code> / <code>str(obj)</code> round-trips VCF meta lines <code>##key=value</code> including values containing <code>=</code></td>
+<td><code>biopipen/utils/vcf.py:98-112</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: parser splits <code>line[2:]</code> on the first '=' (108); serializer emits <code>f'##{key}={value}'</code> (112). Passing hypothesis test <code>test_header_general_roundtrip</code> (splits lines with values from a safe alphabet including '=').</td>
+</tr>
+<tr>
+<td>INV-2</td>
+<td>VCF header item <code>str(from_str(line))</code> preserves all attributes of the original line (no silent data loss)</td>
+<td><code>biopipen/utils/vcf.py:11-24, 33-96</code></td>
+<td>counterexample found</td>
+<td>No — data loss in VCF header rewriting; could affect pipeline outputs</td>
+<td>Argument: <code>HeaderContig.__str__</code> only emits <code>ID</code> and <code>length</code> (90-91) although <code>from_str</code> parses up to 4 comma-separated fields (12-23), dropping <code>assembly</code>/<code>md5</code>/etc. <code>##contig=&lt;ID=chr1,length=100,assembly=hg19&gt;</code> -&gt; <code>##contig=&lt;ID=chr1,length=100&gt;</code>. Also <code>HeaderInfo.__str__</code> emits fields in fixed order ID/Number/Type/Description (38-44), so an input with a different attribute order is silently canonicalized (semantically equivalent, not data loss). Minimized <code>xfail</code> test <code>test_header_contig_roundtrip_preserves_extra_attrs</code>.</td>
+</tr>
+<tr>
+<td>INV-3</td>
+<td><code>dict_to_cli_args</code> rejects <code>sep in (None, '=')</code> combined with <code>dup_key=False</code>, omits <code>None</code>/<code>False</code> values, introduces <code>start_key</code>/<code>end_key</code> values around the rest, and <code>join=True</code> shell-quotes without changing tokens</td>
+<td><code>biopipen/core/filters.py:19-117</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: explicit check 56-57; skip falsy 75-76; <code>starts</code>/<code>ends</code> containers chosen 66-71 and concatenated 116; <code>shlex.join(out)</code> 117. Passing hypothesis test <code>test_dict_to_cli_args_join_roundtrip</code> (100 examples) plus deterministic rejects/flag tests.</td>
+</tr>
+<tr>
+<td>INV-4</td>
+<td><code>run_command</code> overlays <code>kwargs['env']</code> on top of <code>os.environ</code> (caller-provided env wins) and writes stdout to a file only after converting the path to <code>Path</code></td>
+<td><code>biopipen/utils/misc.py:145-258</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: <code>kwargs['env'] = {**os.environ, **kwargs['env']}</code> (222-223); <code>stdout</code> string/Path converted and opened 'w' (197-202). Argued from code; existing tests cover run_command basics.</td>
+</tr>
+<tr>
+<td>INV-5</td>
+<td><code>write_table</code> prefixes <code># factor-levels:</code> header lines exactly when categorical columns exist, and returns the string when <code>path_or_buf is None</code></td>
+<td><code>biopipen/utils/misc.py:261-320</code></td>
+<td>proven</td>
+<td>No</td>
+<td>Argument: factor-levels built for <code>select_dtypes(include=['category'])</code> (295-299); StringIO path returns header + CSV (301-306); file/buffer paths write header then <code>df.to_csv</code> (308-319). Existing tests in <code>tests/utils/</code> cover table roundtrip.</td>
+</tr>
+<tr>
+<td>INV-6</td>
+<td>The rest of <code>biopipen/ns/**</code>, <code>biopipen/scripts/**</code> and process annotations were not exhaustively searched for invariants</td>
+<td><code>biopipen/ns/**, biopipen/scripts/**</code></td>
+<td>unverified</td>
+<td>No</td>
+<td>Not covered in this pass. Listed honestly as unverified; <code>dict_to_cli_args</code>/<code>r</code> and VCF/utils were the audited core.</td>
+</tr>
+<tr>
+<td>INV-7</td>
+<td><code>r()</code> R-literal rendering: dict key order matters for cache stability when <code>sortkeys=True</code> (default False?), and keys with non-syntactic names are backticked</td>
+<td><code>biopipen/core/filters.py:121-150+</code></td>
+<td>argued-only</td>
+<td>YES — biopipen docstring itself notes key order 'could affect whether a job is cached'</td>
+<td>Argument: <code>sortkeys</code> doc at 146-150 explicitly says key order may affect job caching; conversion recurses into dict/list/str with <code>todot</code> key rewriting (143-145). Argued-only; depending on call sites, callers must pass <code>sortkeys=True</code> for deterministic job scripts when key order is not semantically significant. Flagged for cache-key review.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="details">Details</h3>
+<h4 id="inv-1">INV-1</h4>
+<ul>
+<li>Invariant: <code>HeaderGeneral.from_str(line)</code> / <code>str(obj)</code> round-trips VCF meta lines <code>##key=value</code> including values containing <code>=</code></li>
+<li>Location: <code>biopipen/utils/vcf.py:98-112</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: parser splits <code>line[2:]</code> on the first '=' (108); serializer emits <code>f'##{key}={value}'</code> (112). Passing hypothesis test <code>test_header_general_roundtrip</code> (splits lines with values from a safe alphabet including '=').</li>
+</ul>
+<h4 id="inv-2">INV-2</h4>
+<ul>
+<li>Invariant: VCF header item <code>str(from_str(line))</code> preserves all attributes of the original line (no silent data loss)</li>
+<li>Location: <code>biopipen/utils/vcf.py:11-24, 33-96</code></li>
+<li>Status: <strong>counterexample found</strong></li>
+<li>Optimization relevance: No — data loss in VCF header rewriting; could affect pipeline outputs</li>
+<li>Evidence: Argument: <code>HeaderContig.__str__</code> only emits <code>ID</code> and <code>length</code> (90-91) although <code>from_str</code> parses up to 4 comma-separated fields (12-23), dropping <code>assembly</code>/<code>md5</code>/etc. <code>##contig=&lt;ID=chr1,length=100,assembly=hg19&gt;</code> -&gt; <code>##contig=&lt;ID=chr1,length=100&gt;</code>. Also <code>HeaderInfo.__str__</code> emits fields in fixed order ID/Number/Type/Description (38-44), so an input with a different attribute order is silently canonicalized (semantically equivalent, not data loss). Minimized <code>xfail</code> test <code>test_header_contig_roundtrip_preserves_extra_attrs</code>.</li>
+</ul>
+<h4 id="inv-3">INV-3</h4>
+<ul>
+<li>Invariant: <code>dict_to_cli_args</code> rejects <code>sep in (None, '=')</code> combined with <code>dup_key=False</code>, omits <code>None</code>/<code>False</code> values, introduces <code>start_key</code>/<code>end_key</code> values around the rest, and <code>join=True</code> shell-quotes without changing tokens</li>
+<li>Location: <code>biopipen/core/filters.py:19-117</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: explicit check 56-57; skip falsy 75-76; <code>starts</code>/<code>ends</code> containers chosen 66-71 and concatenated 116; <code>shlex.join(out)</code> 117. Passing hypothesis test <code>test_dict_to_cli_args_join_roundtrip</code> (100 examples) plus deterministic rejects/flag tests.</li>
+</ul>
+<h4 id="inv-4">INV-4</h4>
+<ul>
+<li>Invariant: <code>run_command</code> overlays <code>kwargs['env']</code> on top of <code>os.environ</code> (caller-provided env wins) and writes stdout to a file only after converting the path to <code>Path</code></li>
+<li>Location: <code>biopipen/utils/misc.py:145-258</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: <code>kwargs['env'] = {**os.environ, **kwargs['env']}</code> (222-223); <code>stdout</code> string/Path converted and opened 'w' (197-202). Argued from code; existing tests cover run_command basics.</li>
+</ul>
+<h4 id="inv-5">INV-5</h4>
+<ul>
+<li>Invariant: <code>write_table</code> prefixes <code># factor-levels:</code> header lines exactly when categorical columns exist, and returns the string when <code>path_or_buf is None</code></li>
+<li>Location: <code>biopipen/utils/misc.py:261-320</code></li>
+<li>Status: <strong>proven</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Argument: factor-levels built for <code>select_dtypes(include=['category'])</code> (295-299); StringIO path returns header + CSV (301-306); file/buffer paths write header then <code>df.to_csv</code> (308-319). Existing tests in <code>tests/utils/</code> cover table roundtrip.</li>
+</ul>
+<h4 id="inv-6">INV-6</h4>
+<ul>
+<li>Invariant: The rest of <code>biopipen/ns/**</code>, <code>biopipen/scripts/**</code> and process annotations were not exhaustively searched for invariants</li>
+<li>Location: <code>biopipen/ns/**, biopipen/scripts/**</code></li>
+<li>Status: <strong>unverified</strong></li>
+<li>Optimization relevance: No</li>
+<li>Evidence: Not covered in this pass. Listed honestly as unverified; <code>dict_to_cli_args</code>/<code>r</code> and VCF/utils were the audited core.</li>
+</ul>
+<h4 id="inv-7">INV-7</h4>
+<ul>
+<li>Invariant: <code>r()</code> R-literal rendering: dict key order matters for cache stability when <code>sortkeys=True</code> (default False?), and keys with non-syntactic names are backticked</li>
+<li>Location: <code>biopipen/core/filters.py:121-150+</code></li>
+<li>Status: <strong>argued-only</strong></li>
+<li>Optimization relevance: YES — biopipen docstring itself notes key order 'could affect whether a job is cached'</li>
+<li>Evidence: Argument: <code>sortkeys</code> doc at 146-150 explicitly says key order may affect job caching; conversion recurses into dict/list/str with <code>todot</code> key rewriting (143-145). Argued-only; depending on call sites, callers must pass <code>sortkeys=True</code> for deterministic job scripts when key order is not semantically significant. Flagged for cache-key review.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  <div class="footer-notes">
+    <a href="https://github.com/pwwang/biopipen" title="Open repository in GitHub">Github Repo</a>
+    <div class="footer-sep"></div>Built with <a href="https://www.mkdocs.org/">MkDocs</a> using theme <a href="https://github.com/pwwang/mkdocs-rtd">mkdocs-rtd</a>.
+  </div>
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script src="../js/version-select.js"></script>
+      <script src="../js/mkapi.js"></script>
+      <script src="../extra.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
