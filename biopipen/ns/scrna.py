@@ -418,7 +418,7 @@ class SeuratClustering(Proc):
             for each group, and then select the top `n`/`ngroups` features for each group based on the `order` field.
             If `features` is a numeric value, it will be treated as the `n` field
             in the list above, with the default `order` being "desc(abs(avg_log2FC))".
-            - dims (type=int): The number of PCs to use
+            - dims (type=int): The number of PCs to use. The same `dims` is used by `FindNeighbors` unless it sets its own, so the clusters and the UMAP share one subspace.
             - reduction: The reduction to use for UMAP.
                 If not provided, `sobj@misc$integrated_new_reduction` will be used.
             - <more>: See <https://satijalab.org/seurat/reference/runumap>
@@ -439,6 +439,9 @@ class SeuratClustering(Proc):
             `object` is specified internally, and `-` in the key will be replaced with `.`.
             - reduction: The reduction to use.
                 If not provided, `sobj@misc$integrated_new_reduction` will be used.
+            - dims (type=int): The number of PCs to use.
+                Defaults to `RunUMAP`'s `dims` (else `1:min(30, ceiling(ncells / 3), ncol(reduction))`),
+                so the clusters and the UMAP are computed in the same subspace by default.
             - <more>: See <https://satijalab.org/seurat/reference/findneighbors>
         FindClusters (ns): Arguments for [`FindClusters()`](https://satijalab.org/seurat/reference/findclusters).
             `object` is specified internally, and `-` in the key will be replaced with `.`.
@@ -522,7 +525,7 @@ class SeuratSubClustering(Proc):
             for each group, and then select the top `n`/`ngroups` features for each group based on the `order` field.
             If `features` is a numeric value, it will be treated as the `n` field
             in the list above, with the default `order` being "desc(abs(avg_log2FC))".
-            - dims (type=int): The number of PCs to use
+            - dims (type=int): The number of PCs to use. The same `dims` is used by `FindNeighbors` unless it sets its own, so the clusters and the UMAP share one subspace.
             - reduction: The reduction to use for UMAP.
                 If not provided, `sobj@misc$integrated_new_reduction` will be used.
             - <more>: See <https://satijalab.org/seurat/reference/runumap>
@@ -545,6 +548,9 @@ class SeuratSubClustering(Proc):
             `object` is specified internally, and `-` in the key will be replaced with `.`.
             - reduction: The reduction to use.
                 If not provided, `object@misc$integrated_new_reduction` will be used.
+            - dims (type=int): The number of PCs to use.
+                Defaults to `RunUMAP`'s `dims` (else `1:min(30, ceiling(ncells / 3), ncol(reduction))`),
+                so the clusters and the UMAP are computed in the same subspace by default.
             - <more>: See <https://satijalab.org/seurat/reference/findneighbors>
         FindClusters (ns): Arguments for [`FindClusters()`](https://satijalab.org/seurat/reference/findclusters).
             `object` is specified internally, and `-` in the key will be replaced with `.`.
